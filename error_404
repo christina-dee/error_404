@@ -1,0 +1,46 @@
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+#include <cmath> // sqrt ve pow için gerekli
+
+using namespace std;
+
+int main()
+{
+    double xcoord;    // x koordinatı
+    double ycoord;    // y koordinatı
+    double pi;        // sonucu tutacak değişken
+    int idx;          // döngü sayacı
+    int numOfRuns;    // toplam deneme sayısı
+    int count = 0;    // daire içine düşen atış sayısı
+
+    // Rastgele sayı üretecini kur (srand zaman bağlı çalışır)
+    srand(static_cast<unsigned int>(time(0)));
+
+    // Kullanıcıdan deneme sayısını al
+    cout << "Lutfen deneme sayisini giriniz: ";
+    cin >> numOfRuns;
+
+    cout << "\nHesaplaniyor ..." << endl;
+
+    // Ana döngü
+    for (idx = 0; idx < numOfRuns; ++idx) {
+
+        // 0.0 ile 1.0 arasında rastgele koordinatlar üret
+        xcoord = (double)rand() / RAND_MAX;
+        ycoord = (double)rand() / RAND_MAX;
+
+        // Koordinat dairenin içinde mi kontrol et (x^2 + y^2 <= 1)
+        if (sqrt(pow(xcoord, 2.0) + pow(ycoord, 2.0)) <= 1.0) {
+            count++;
+        }
+    }
+
+    // Pi tahmini (Formül: 4 * daire_icindeki_noktalar / toplam_noktalar)
+    pi = 4.0 * (double)count / numOfRuns;
+
+    // Sonuçları yazdır
+    cout << "\nSonuc: pi = " << pi << endl;
+
+    return 0;
+}
